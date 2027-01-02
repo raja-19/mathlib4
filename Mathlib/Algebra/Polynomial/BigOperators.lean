@@ -66,7 +66,7 @@ lemma natDegree_sum_le_of_forall_le {n : ℕ} (f : ι → S[X]) (h : ∀ i ∈ s
   le_trans (natDegree_sum_le s f) <| (Finset.fold_max_le n).mpr <| by simpa
 
 omit [Semiring S] in
-lemma leadingCoeff_sum_mem_addSubmonoid [Semiring R] [PartialOrder R] [AddLeftMono R] [SetLike S R]
+lemma leadingCoeff_sum_mem_addSubmonoid [Semiring R] [LE R] [AddLeftMono R] [SetLike S R]
     [AddSubmonoidClass S R] {M : S} [Subsingleton (AddUnits M)] {f : ι → R[X]} {s : Finset ι}
     (hf : ∀ i ∈ s, (f i).leadingCoeff ∈ M) : (∑ i ∈ s, f i).leadingCoeff ∈ M := by
   classical
@@ -95,7 +95,7 @@ lemma inf'_leadingCoeff_le_leadingCoeff_sum [Semiring R] [SemilatticeInf R] [Add
       (inf_leadingCoeff_le_leadingCoeff_add hi (leadingCoeff_sum_nonneg ht))
 
 omit [Semiring S] in
-lemma degree_sum_of_leadingCoeff_mem_addSubmonoid [Semiring R] [PartialOrder R] [AddLeftMono R]
+lemma degree_sum_of_leadingCoeff_mem_addSubmonoid [Semiring R] [LE R] [AddLeftMono R]
     [SetLike S R] [AddSubmonoidClass S R] {M : S} [Subsingleton (AddUnits M)]
     {f : ι → R[X]} {s : Finset ι} (hf : ∀ i ∈ s, (f i).leadingCoeff ∈ M) :
     (∑ i ∈ s, f i).degree = s.sup fun i ↦ (f i).degree := by
@@ -123,7 +123,7 @@ lemma Monotone.map_finset_sup' {α β γ : Type*} [LinearOrder β] [LinearOrder 
   simpa only [Finset.sup'_eq_max'_image, Finset.image_comp] using hf.map_finset_max' (hs.image g)
 
 omit [Semiring S] in
-lemma natDegree_sum_of_leadingCoeff_mem_addSubmonoid [Semiring R] [PartialOrder R] [AddLeftMono R]
+lemma natDegree_sum_of_leadingCoeff_mem_addSubmonoid [Semiring R] [LE R] [AddLeftMono R]
     [SetLike S R] [AddSubmonoidClass S R] {M : S} [Subsingleton (AddUnits M)]
     {s : Finset ι} (hs : s.Nonempty) {f : ι → R[X]} (hf : ∀ i ∈ s, (f i).leadingCoeff ∈ M) :
     (∑ i ∈ s, f i).natDegree = s.sup' hs fun i ↦ (f i).natDegree := by
