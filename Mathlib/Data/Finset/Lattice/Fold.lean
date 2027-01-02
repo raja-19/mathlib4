@@ -749,6 +749,12 @@ theorem exists_mem_eq_sup [OrderBot α] (s : Finset ι) (h : s.Nonempty) (f : ι
     ∃ i, i ∈ s ∧ s.sup f = f i :=
   sup'_eq_sup h f ▸ exists_mem_eq_sup' h f
 
+@[to_dual]
+lemma _root_.Monotone.map_finsetSup' [LinearOrder β] {f : α → β}
+    (hf : Monotone f) {s : Finset ι} (hs : s.Nonempty) (g : ι → α) :
+    f (s.sup' hs g) = s.sup' hs (f ∘ g) := by
+  refine hs.cons_induction ?_ ?_ <;> intros <;> simp [*, hf.map_max]
+
 end LinearOrder
 
 end Finset
