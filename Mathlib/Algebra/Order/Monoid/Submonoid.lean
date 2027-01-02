@@ -74,11 +74,22 @@ variable {M}
 
 end Preorder
 
-instance [AddMonoid M] [PartialOrder M] [AddLeftMono M] :
-    Subsingleton (AddUnits (AddSubmonoid.nonneg M)) := by
+section PartialOrder
+
+variable [Monoid M] [PartialOrder M] [MulLeftMono M]
+
+instance : Subsingleton (Units (Submonoid.oneLE M)) := by
+  refine Subsingleton.units_of_isUnit fun ⟨x, hx⟩ hx' ↦ ?_
+  obtain ⟨⟨y, hy⟩, hxy, -⟩ := isUnit_iff_exists.mp hx'
+  rw [Submonoid.mk_mul_mk, Submonoid.mk_eq_one] at *
+  exact ((mul_eq_one_iff_of_one_le_left hx hy).mp hxy).left
+
+instance [AddMonoid M] [AddLeftMono M] : Subsingleton (AddUnits (AddSubmonoid.nonneg M)) := by
   refine Subsingleton.addUnits_of_isAddUnit fun ⟨x, hx⟩ hx' ↦ ?_
   obtain ⟨⟨y, hy⟩, hxy, -⟩ := isAddUnit_iff_exists.mp hx'
   rw [AddSubmonoid.mk_add_mk, AddSubmonoid.mk_eq_zero] at *
   exact ((add_eq_zero_iff_of_nonneg_left hx hy).mp hxy).left
+
+end PartialOrder
 
 end Submonoid
